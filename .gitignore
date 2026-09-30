@@ -1,10 +1,16 @@
-# Python-generated files
 __pycache__/
 *.py[oc]
+*.so
 build/
 dist/
 wheels/
 *.egg-info
+target/
+Cargo.lock
 
 # Virtual environments
 .venv
+
+# Downloaded GDELT data
+data/
+gdelt-data/

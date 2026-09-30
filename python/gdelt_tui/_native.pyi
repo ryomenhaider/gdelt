@@ -1,0 +1,26 @@
+class Sink:
+    """Write handle for the TUI; clone-free and safe to use from any thread."""
+
+    def headline(self, text: str) -> None: ...
+    def status(self, text: str) -> None: ...
+    def log(self, line: str) -> None: ...
+    def begin(self, count: int) -> None: ...
+    def item(
+        self,
+        index: int,
+        name: str,
+        done: int = ...,
+        total: int = ...,
+        status: str = ...,
+    ) -> None: ...
+    def finish(self) -> None: ...
+
+class Tui:
+    def __init__(self) -> None: ...
+    def sink(self) -> Sink: ...
+    def run(self) -> bool:
+        """Draw until the work finishes. False if the user quit."""
+    def field(self, label: str, default: str) -> str | None:
+        """Modal text prompt. None if the user pressed Esc."""
+    def menu(self, title: str, options: list[str]) -> int | None:
+        """Modal list. None if the user cancelled."""

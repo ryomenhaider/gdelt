@@ -1,19 +1,43 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
 [project]
-name = "gdlet"
+name = "gdelt-tui"
 version = "0.1.0"
-description = "Add your description here"
+description = "Download and convert the GDELT Global Database of Events from a terminal UI"
 readme = "README.md"
-authors = [
-    { name = "ryomenhaider", email = "onlinep680@gmail.com" }
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [{ name = "ryomenhaider" }]
+keywords = ["gdelt", "events", "parquet", "tui", "news", "geopolitics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
 ]
-requires-python = ">=3.11"
-dependencies = [
-    "polars>=1.44.1",
-]
+dependencies = ["polars>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "maturin>=1.7,<2"]
+
+[project.urls]
+Homepage = "https://github.com/ryomenhaider/gdelt"
+Repository = "https://github.com/ryomenhaider/gdelt"
+Issues = "https://github.com/ryomenhaider/gdelt/issues"
 
 [project.scripts]
-gdlet = "gdlet:main"
+gdelt-tui = "gdelt_tui.cli:main"
 
-[build-system]
-requires = ["uv_build>=0.12.5,<0.13.0"]
-build-backend = "uv_build"
+[tool.maturin]
+python-source = "python"
+module-name = "gdelt_tui._native"
+features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

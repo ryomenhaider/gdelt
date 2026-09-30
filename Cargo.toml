@@ -1,0 +1,31 @@
+[package]
+name = "gdelt-tui"
+version = "0.1.0"
+edition = "2021"
+description = "Terminal UI and downloader for the GDELT Global Database of Events"
+license = "MIT"
+# Bound the sdist to source files. Without this, `cargo package` walks the
+# working tree and tries to pack data/, which is hundreds of gigabytes.
+include = [
+    "/src/**/*.rs",
+    "/tests/**/*.py",
+    "/python/**/*.py",
+    "/python/**/*.pyi",
+    "/Cargo.toml",
+    "/pyproject.toml",
+    "/README.md",
+    "/LICENSE",
+]
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.29", features = ["abi3-py39", "extension-module"] }
+ratatui = "0.30"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
